@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মায়ের দোয়া কম্পিউটার্স - পিডিএফ সার্ভিস</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Tahoma', 'Arial', sans-serif;
+            background: #008080;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,.03) 10px, rgba(255,255,255,.03) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,.03) 10px, rgba(0,0,0,.03) 20px);
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        /* Left Sidebar - Price Poster */
+        .price-poster {
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            border: 8px ridge #DAA520;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 
+                0 0 0 3px #8B4513,
+                5px 5px 0 0 #000,
+                10px 10px 20px rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(255,255,255,0.3);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            text-align: center;
+            animation: subtle-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes subtle-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .poster-header {
+            background: #8B0000;
+            color: #FFD700;
+            padding: 15px;
+            border: 4px double #FFD700;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            border-radius: 5px;
+        }
+
+        .poster-services {
+            background: white;
+            border: 3px solid #8B4513;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .poster-services h3 {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-decoration: underline;
+        }
+
+        .service-item {
+            padding: 8px;
+            margin: 8px 0;
+            background: #FFFACD;
+            border-left: 4px solid #FF6347;
+            font-size: 1.05em;
+        }
+
+        .price-tag {
+            background: #DC143C;
+            color: #FFFF00;
+            padding: 30px 20px;
+            margin: 20px 0;
+            border: 5px double #FFFF00;
+            border-radius: 10px;
+            font-size: 3em;
+            font-weight: 900;
+            text-shadow: 
+                3px 3px 0 #8B0000,
+                5px 5px 10px rgba(0,0,0,0.5);
+            animation: price-blink 2s ease-in-out infinite;
+            transform: rotate(-3deg);
+        }
+
+        @keyframes price-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .poster-footer {
+            background: #2F4F4F;
+            color: #98FB98;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            margin-top: 15px;
+            border: 2px solid #98FB98;
+        }
+
+        /* Main Content Area */
+        .container {
+            background: #C0C0C0;
+            border: 6px outset #808080;
+            box-shadow: 
+                inset -2px -2px 0 0 #000,
+                inset 2px 2px 0 0 #fff,
+                5px 5px 0 0 #000,
+                10px 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .header {
+            background: linear-gradient(180deg, #000080 0%, #000050 100%);
+            color: white;
+            padding: 25px;
+            border-bottom: 4px ridge #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                #FFD700 0px,
+                #FFD700 10px,
+                #FF0000 10px,
+                #FF0000 20px,
+                #00FF00 20px,
+                #00FF00 30px
+            );
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 8px;
+            text-shadow: 
+                3px 3px 0 #FF0000,
+                -1px -1px 0 #00FFFF,
+                0 0 10px #FFD700;
+            letter-spacing: 2px;
+            animation: rainbow-text 5s linear infinite;
+        }
+
+        @keyframes rainbow-text {
+            0% { color: #FF0000; }
+            16% { color: #FF7F00; }
+            33% { color: #FFFF00; }
+            50% { color: #00FF00; }
+            66% { color: #0000FF; }
+            83% { color: #8B00FF; }
+            100% { color: #FF0000; }
+        }
+
+        .header h2 {
+            font-size: 1.5em;
+            color: #00FFFF;
+            text-shadow: 2px 2px 4px #000;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border: 2px dashed #FFD700;
+            display: inline-block;
+        }
+
+        .marquee-container {
+            background: #FFFF00;
+            border: 3px solid #FF0000;
+            padding: 10px;
+            margin: 15px 0 0 0;
+            overflow: hidden;
+        }
+
+        .marquee {
+            color: #FF0000;
+            font-weight: 700;
+            font-size: 1.2em;
+            animation: marquee 15s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .tabs {
+            display: flex;
+            background: #808080;
+            border-bottom: 4px groove #000;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(180deg, #C0C0C0, #808080);
+            border: 3px outset #C0C0C0;
+            border-bottom: none;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #000;
+            transition: all 0.2s;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        .tab:hover {
+            background: linear-gradient(180deg, #E0E0E0, #A0A0A0);
+        }
+
+        .tab.active {
+            background: linear-gradient(180deg, #fff, #f0f0f0);
+            border: 3px inset #fff;
+            border-bottom: none;
+            color: #000080;
+            text-shadow: none;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background: #F0F0F0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .upload-area {
+            border: 5px dashed #000080;
+            background: #FFFFFF;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            box-shadow: inset 3px 3px 5px rgba(0,0,0,0.1);
+        }
+
+        .upload-area:hover {
+            background: #FFFFCC;
+            border-color: #FF0000;
+        }
+
+        .upload-area.dragover {
+            background: #FFE4B5;
+            border-color: #FF6347;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .upload-text {
+            font-size: 1.4em;
+            color: #000080;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .upload-subtext {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .button {
+            background: linear-gradient(180deg, #0000CD, #000080);
+            color: #FFFF00;
+            border: 4px outset #4169E1;
+            padding: 12px 35px;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 3px 3px 0 0 #000;
+            text-shadow: 1px 1px 2px #000;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .button:hover {
+            background: linear-gradient(180deg, #1E90FF, #0000CD);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 0 #000;
+        }
+
+        .button:active {
+            border-style: inset;
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #808080;
+        }
+
+        .button-secondary {
+            background: linear-gradient(180deg, #DC143C, #8B0000);
+            border-color: #FF6347;
+        }
+
+        .button-success {
+            background: linear-gradient(180deg, #32CD32, #228B22);
+            border-color: #7FFF00;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .preview-item {
+            position: relative;
+            border: 3px outset #808080;
+            padding: 8px;
+            background: #fff;
+            box-shadow: 3px 3px 0 0 #000;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            background: #F5F5F5;
+            border: 2px solid #000;
+        }
+
+        .preview-info {
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: #000;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF0000;
+            color: #FFFF00;
+            border: 3px outset #FF6347;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1.3em;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0 0 #000;
+        }
+
+        .remove-btn:hover {
+            background: #8B0000;
+            transform: scale(1.1);
+        }
+
+        .options-panel {
+            background: #E0E0E0;
+            border: 4px ridge #808080;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .options-panel h3 {
+            color: #000080;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-decoration: underline;
+        }
+
+        .option-group {
+            margin-bottom: 15px;
+        }
+
+        .option-group label {
+            display: block;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 6px;
+            font-size: 1.05em;
+        }
+
+        .option-group select,
+        .option-group input {
+            width: 100%;
+            padding: 10px;
+            border: 3px inset #808080;
+            font-size: 1em;
+            background: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #808080;
+            border: 3px inset #666;
+            overflow: hidden;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                #00FF00,
+                #00FF00 10px,
+                #008000 10px,
+                #008000 20px
+            );
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #fff;
+            animation: progress-animate 1s linear infinite;
+        }
+
+        @keyframes progress-animate {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        .message {
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: none;
+            border: 4px solid;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .message.success {
+            background: #90EE90;
+            color: #006400;
+            border-color: #228B22;
+        }
+
+        .message.error {
+            background: #FFB6C1;
+            color: #8B0000;
+            border-color: #DC143C;
+        }
+
+        .message.info {
+            background: #87CEEB;
+            color: #00008B;
+            border-color: #4169E1;
+        }
+
+        .pdf-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .editor-card {
+            background: linear-gradient(145deg, #F0F0F0, #D3D3D3);
+            border: 4px outset #C0C0C0;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 3px 3px 0 0 #000;
+        }
+
+        .editor-card:hover {
+            background: linear-gradient(145deg, #FFFFFF, #E0E0E0);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 0 #000;
+        }
+
+        .editor-card:active {
+            border-style: inset;
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 0 #000;
+        }
+
+        .editor-icon {
+            font-size: 3em;
+            margin-bottom: 12px;
+        }
+
+        .editor-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #000080;
+            margin-bottom: 8px;
+        }
+
+        .editor-desc {
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .footer {
+            background: #000080;
+            color: #FFFF00;
+            padding: 20px;
+            text-align: center;
+            border-top: 4px ridge #FFD700;
+            margin-top: 0;
+        }
+
+        .footer p {
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .blink {
+            animation: blink-animation 1s steps(2, start) infinite;
+        }
+
+        @keyframes blink-animation {
+            to { visibility: hidden; }
+        }
+
+        .loader {
+            border: 6px solid #C0C0C0;
+            border-top: 6px solid #FF0000;
+            border-right: 6px solid #00FF00;
+            border-bottom: 6px solid #0000FF;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .price-poster {
+                position: relative;
+                top: 0;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+                letter-spacing: 1px;
+            }
+
+            .header h2 {
+                font-size: 1.1em;
+                padding: 8px;
+            }
+
+            .marquee {
+                font-size: 1em;
+            }
+
+            .tab {
+                padding: 12px 5px;
+                font-size: 0.85em;
+            }
+
+            .tab-content {
+                padding: 15px;
+            }
+
+            .upload-area {
+                padding: 40px 15px;
+            }
+
+            .upload-icon {
+                font-size: 3em;
+            }
+
+            .upload-text {
+                font-size: 1.2em;
+            }
+
+            .upload-subtext {
+                font-size: 0.9em;
+            }
+
+            .button {
+                padding: 12px 20px;
+                font-size: 1em;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 10px;
+            }
+
+            .options-panel {
+                padding: 15px;
+            }
+
+            .option-group select,
+            .option-group input {
+                padding: 12px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .pdf-editor-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 10px;
+            }
+
+            .editor-card {
+                padding: 15px;
+            }
+
+            .editor-icon {
+                font-size: 2.5em;
+            }
+
+            .editor-title {
+                font-size: 1em;
+            }
+
+            .editor-desc {
+                font-size: 0.85em;
+            }
+
+            .price-poster {
+                margin-bottom: 15px;
+            }
+
+            .poster-header {
+                font-size: 1.1em;
+                padding: 12px;
+            }
+
+            .price-tag {
+                font-size: 2.5em;
+                padding: 25px 15px;
+            }
+
+            .service-item {
+                font-size: 0.95em;
+                padding: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.3em;
+            }
+
+            .header h2 {
+                font-size: 0.95em;
+            }
+
+            .tab {
+                font-size: 0.75em;
+                padding: 10px 3px;
+            }
+
+            .upload-area {
+                padding: 30px 10px;
+            }
+
+            .upload-icon {
+                font-size: 2.5em;
+            }
+
+            .upload-text {
+                font-size: 1em;
+            }
+
+            .options-panel h3 {
+                font-size: 1.1em;
+            }
+
+            .preview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pdf-editor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .price-tag {
+                font-size: 2em;
+            }
+
+            .message {
+                font-size: 0.95em;
+                padding: 12px 15px;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .button {
+                min-height: 44px; /* iOS recommended touch target */
+            }
+
+            .tab {
+                min-height: 44px;
+            }
+
+            .remove-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5em;
+            }
+
+            .editor-card {
+                min-height: 120px;
+            }
+        }
+
+        /* Decorative elements */
+        .corner-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            border: 2px solid #8B4513;
+        }
+
+        .corner-decoration.top-left {
+            top: 5px;
+            left: 5px;
+        }
+
+        .corner-decoration.top-right {
+            top: 5px;
+            right: 5px;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 5px;
+            left: 5px;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 5px;
+            right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Price Poster Sidebar -->
+        <aside class="price-poster">
+            <div class="poster-header">
+                ⭐ মায়ের দোয়া কম্পিউটার্স ⭐
+            </div>
+
+            <div class="poster-services">
+                <h3>📋 আমাদের সেবা সমূহ</h3>
+                <div class="service-item">✓ পিডিএফ কপি</div>
+                <div class="service-item">✓ ইমেজ টু পিডিএফ</div>
+                <div class="service-item">✓ পিডিএফ এডিট</div>
+                <div class="service-item">✓ পেজ মার্জ/স্প্লিট</div>
+                <div class="service-item">✓ রোটেট ও কম্প্রেস</div>
+            </div>
+
+            <div class="price-tag">
+                মূল্য<br>৫/=
+            </div>
+
+            <div class="poster-services" style="background: #FFE4E1;">
+                <h3>⚡ বিশেষ সুবিধা</h3>
+                <div class="service-item">🚀 দ্রুত সার্ভিস</div>
+                <div class="service-item">💯 গুণমান নিশ্চিত</div>
+                <div class="service-item">🔒 নিরাপদ ও সুরক্ষিত</div>
+                <div class="service-item">💰 সাশ্রয়ী মূল্য</div>
+            </div>
+
+            <div class="poster-footer">
+                <strong>📍 আমাদের খুঁজে পান</strong><br>
+                সকাল ৮টা - রাত ১০টা<br>
+                প্রতিদিন খোলা থাকে
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="header">
+                <div class="corner-decoration top-left"></div>
+                <div class="corner-decoration top-right"></div>
+                <h1>মায়ের দোয়া কম্পিউটার্স</h1>
+                <h2>এখানে পিডিএফ কপি করা হয়</h2>
+                <div class="marquee-container">
+                    <div class="marquee">
+                        ⭐ স্বাগতম! আপনার সকল পিডিএফ সেবা এখানে পাবেন ⭐ দ্রুত ও নির্ভরযোগ্য সেবা ⭐ মাত্র ৫ টাকা প্রতি পেজ ⭐
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('images-to-pdf')">🖼️ ইমেজ → পিডিএফ</button>
+                <button class="tab" onclick="switchTab('pdf-to-images')">📄 পিডিএফ → ইমেজ</button>
+                <button class="tab" onclick="switchTab('pdf-editor')">✏️ পিডিএফ এডিটর</button>
+            </div>
+
+            <!-- Images to PDF Tab -->
+            <div id="images-to-pdf" class="tab-content active">
+                <div class="upload-area" id="imageUploadArea" onclick="document.getElementById('imageInput').click()">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">ছবি আপলোড করুন</div>
+                    <div class="upload-subtext">ক্লিক করুন অথবা ড্র্যাগ করুন (JPG, PNG, GIF, BMP)</div>
+                </div>
+                <input type="file" id="imageInput" class="file-input" multiple accept="image/*">
+
+                <div class="options-panel">
+                    <h3>পিডিএফ সেটিংস</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div class="option-group">
+                            <label>পেজের সাইজ</label>
+                            <select id="pageSize">
+                                <option value="a4">A4</option>
+                                <option value="letter">Letter</option>
+                                <option value="fit">ছবির সাইজ অনুযায়ী</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>ওরিয়েন্টেশন</label>
+                            <select id="orientation">
+                                <option value="portrait">পোর্ট্রেট</option>
+                                <option value="landscape">ল্যান্ডস্কেপ</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>ছবির কোয়ালিটি</label>
+                            <select id="imageQuality">
+                                <option value="0.6">লো (ছোট ফাইল)</option>
+                                <option value="0.8" selected>মিডিয়াম</option>
+                                <option value="0.92">হাই</option>
+                                <option value="1.0">সর্বোচ্চ</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="button" onclick="convertImagesToPDF()" id="convertBtn" disabled>
+                        পিডিএফ বানান
+                    </button>
+                    <button class="button button-secondary" onclick="clearImages()">
+                        সব মুছে ফেলুন
+                    </button>
+                </div>
+
+                <div class="progress-bar" id="imgProgress">
+                    <div class="progress-fill" id="imgProgressFill">০%</div>
+                </div>
+
+                <div class="message" id="imgMessage"></div>
+
+                <div class="preview-grid" id="imagePreview"></div>
+            </div>
+
+            <!-- PDF to Images Tab -->
+            <div id="pdf-to-images" class="tab-content">
+                <div class="upload-area" onclick="document.getElementById('pdfInput').click()">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">পিডিএফ সিলেক্ট করুন</div>
+                    <div class="upload-subtext">পিডিএফ ফাইল আপলোড করুন</div>
+                </div>
+                <input type="file" id="pdfInput" class="file-input" accept=".pdf">
+
+                <div class="options-panel">
+                    <h3>কনভার্সন সেটিংস</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div class="option-group">
+                            <label>আউটপুট ফরম্যাট</label>
+                            <select id="outputFormat">
+                                <option value="png">PNG</option>
+                                <option value="jpeg">JPEG</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>স্কেল</label>
+                            <select id="pdfScale">
+                                <option value="1">১x (দ্রুত)</option>
+                                <option value="2" selected>২x (প্রস্তাবিত)</option>
+                                <option value="3">৩x (ভালো মান)</option>
+                                <option value="4">৪x (সেরা মান)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>পেজ রেঞ্জ</label>
+                            <input type="text" id="pageRange" placeholder="যেমন: ১-৫ বা সব">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="button" onclick="convertPDFToImages()" id="convertPdfBtn" disabled>
+                        ইমেজে রূপান্তর করুন
+                    </button>
+                    <button class="button button-success" onclick="downloadAllImages()" id="downloadAllBtn" disabled style="display:none;">
+                        সব ডাউনলোড করুন
+                    </button>
+                </div>
+
+                <div class="progress-bar" id="pdfProgress">
+                    <div class="progress-fill" id="pdfProgressFill">০%</div>
+                </div>
+                <div class="loader" id="pdfLoader"></div>
+
+                <div class="message" id="pdfMessage"></div>
+
+                <div class="preview-grid" id="pdfPreview"></div>
+            </div>
+
+            <!-- PDF Editor Tab -->
+            <div id="pdf-editor" class="tab-content">
+                <div class="upload-area" onclick="document.getElementById('editorPdfInput').click()">
+                    <div class="upload-icon">📝</div>
+                    <div class="upload-text">পিডিএফ এডিট করতে চান?</div>
+                    <div class="upload-subtext">পিডিএফ ফাইল আপলোড করুন</div>
+                </div>
+                <input type="file" id="editorPdfInput" class="file-input" accept=".pdf">
+
+                <div class="message" id="editorMessage"></div>
+
+                <div class="pdf-editor-grid">
+                    <div class="editor-card" onclick="mergePDFs()">
+                        <div class="editor-icon">🔗</div>
+                        <div class="editor-title">মার্জ করুন</div>
+                        <div class="editor-desc">একাধিক পিডিএফ একসাথে করুন</div>
+                    </div>
+
+                    <div class="editor-card" onclick="splitPDF()">
+                        <div class="editor-icon">✂️</div>
+                        <div class="editor-title">স্প্লিট করুন</div>
+                        <div class="editor-desc">আলাদা পেজে ভাগ করুন</div>
+                    </div>
+
+                    <div class="editor-card" onclick="rotatePDF()">
+                        <div class="editor-icon">🔄</div>
+                        <div class="editor-title">রোটেট করুন</div>
+                        <div class="editor-desc">পেজ ঘুরিয়ে দিন</div>
+                    </div>
+
+                    <div class="editor-card" onclick="extractPages()">
+                        <div class="editor-icon">📋</div>
+                        <div class="editor-title">পেজ বের করুন</div>
+                        <div class="editor-desc">নির্দিষ্ট পেজ আলাদা করুন</div>
+                    </div>
+
+                    <div class="editor-card" onclick="deletePages()">
+                        <div class="editor-icon">🗑️</div>
+                        <div class="editor-title">পেজ ডিলিট করুন</div>
+                        <div class="editor-desc">অপ্রয়োজনীয় পেজ মুছুন</div>
+                    </div>
+
+                    <div class="editor-card" onclick="compressPDF()">
+                        <div class="editor-icon">📦</div>
+                        <div class="editor-title">কম্প্রেস করুন</div>
+                        <div class="editor-desc">ফাইল সাইজ কমান</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>🔒 সম্পূর্ণ নিরাপদ - আপনার ফাইল শুধুমাত্র আপনার ব্রাউজারে প্রসেস হয়</p>
+                <p class="blink">⭐ মায়ের দোয়া কম্পিউটার্স - বিশ্বস্ত সেবা যেখানে মানুষ আস্থা রাখে ⭐</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Configure PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        let selectedImages = [];
+        let pdfFile = null;
+        let editorPdfFile = null;
+        let convertedImages = [];
+
+        // Tab switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Images to PDF functionality
+        const imageInput = document.getElementById('imageInput');
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imagePreview = document.getElementById('imagePreview');
+
+        imageInput.addEventListener('change', handleImageSelect);
+
+        // Drag and drop for images
+        imageUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.add('dragover');
+        });
+
+        imageUploadArea.addEventListener('dragleave', () => {
+            imageUploadArea.classList.remove('dragover');
+        });
+
+        imageUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            if (files.length > 0) {
+                imageInput.files = e.dataTransfer.files;
+                handleImageSelect({ target: { files } });
+            }
+        });
+
+        function handleImageSelect(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        selectedImages.push({
+                            file: file,
+                            dataUrl: event.target.result,
+                            name: file.name
+                        });
+                        updateImagePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function updateImagePreview() {
+            imagePreview.innerHTML = '';
+            selectedImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.innerHTML = `
+                    <button class="remove-btn" onclick="removeImage(${index})">×</button>
+                    <img src="${img.dataUrl}" class="preview-image" alt="${img.name}">
+                    <div class="preview-info">${img.name}</div>
+                `;
+                imagePreview.appendChild(div);
+            });
+            
+            document.getElementById('convertBtn').disabled = selectedImages.length === 0;
+        }
+
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            updateImagePreview();
+        }
+
+        function clearImages() {
+            selectedImages = [];
+            imagePreview.innerHTML = '';
+            imageInput.value = '';
+            document.getElementById('convertBtn').disabled = true;
+            hideMessage('imgMessage');
+        }
+
+        async function convertImagesToPDF() {
+            if (selectedImages.length === 0) return;
+
+            showProgress('imgProgress', 0);
+            const { jsPDF } = window.jspdf;
+            
+            const pageSize = document.getElementById('pageSize').value;
+            const orientation = document.getElementById('orientation').value;
+            const quality = parseFloat(document.getElementById('imageQuality').value);
+
+            try {
+                let pdf;
+                
+                if (pageSize === 'fit') {
+                    const img = new Image();
+                    img.src = selectedImages[0].dataUrl;
+                    await new Promise(resolve => img.onload = resolve);
+                    
+                    pdf = new jsPDF({
+                        orientation: img.width > img.height ? 'landscape' : 'portrait',
+                        unit: 'px',
+                        format: [img.width, img.height]
+                    });
+                } else {
+                    pdf = new jsPDF({
+                        orientation: orientation,
+                        unit: 'mm',
+                        format: pageSize
+                    });
+                }
+
+                for (let i = 0; i < selectedImages.length; i++) {
+                    const imgData = selectedImages[i].dataUrl;
+                    
+                    if (i > 0) {
+                        if (pageSize === 'fit') {
+                            const img = new Image();
+                            img.src = imgData;
+                            await new Promise(resolve => img.onload = resolve);
+                            pdf.addPage([img.width, img.height], img.width > img.height ? 'landscape' : 'portrait');
+                        } else {
+                            pdf.addPage();
+                        }
+                    }
+
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+
+                    if (pageSize === 'fit') {
+                        pdf.addImage(imgData, 'JPEG', 0, 0, pageWidth, pageHeight, undefined, 'FAST');
+                    } else {
+                        const img = new Image();
+                        img.src = imgData;
+                        await new Promise(resolve => img.onload = resolve);
+
+                        const imgRatio = img.width / img.height;
+                        const pageRatio = pageWidth / pageHeight;
+
+                        let imgWidth, imgHeight;
+                        const margin = 10;
+
+                        if (imgRatio > pageRatio) {
+                            imgWidth = pageWidth - (2 * margin);
+                            imgHeight = imgWidth / imgRatio;
+                        } else {
+                            imgHeight = pageHeight - (2 * margin);
+                            imgWidth = imgHeight * imgRatio;
+                        }
+
+                        const x = (pageWidth - imgWidth) / 2;
+                        const y = (pageHeight - imgHeight) / 2;
+
+                        pdf.addImage(imgData, 'JPEG', x, y, imgWidth, imgHeight, undefined, 'FAST');
+                    }
+
+                    const bengaliProgress = convertToBengaliNumber(Math.round(((i + 1) / selectedImages.length) * 100));
+                    showProgress('imgProgress', ((i + 1) / selectedImages.length) * 100, bengaliProgress);
+                }
+
+                pdf.save('converted.pdf');
+                showMessage('imgMessage', 'পিডিএফ সফলভাবে তৈরি হয়েছে! ✅', 'success');
+                hideProgress('imgProgress');
+            } catch (error) {
+                showMessage('imgMessage', 'ত্রুটি: ' + error.message, 'error');
+                hideProgress('imgProgress');
+            }
+        }
+
+        // PDF to Images functionality
+        const pdfInput = document.getElementById('pdfInput');
+        pdfInput.addEventListener('change', handlePDFSelect);
+
+        function handlePDFSelect(e) {
+            const file = e.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                pdfFile = file;
+                document.getElementById('convertPdfBtn').disabled = false;
+                const sizeKB = convertToBengaliNumber((file.size / 1024).toFixed(2));
+                showMessage('pdfMessage', `পিডিএফ লোড হয়েছে: ${file.name} (${sizeKB} KB)`, 'info');
+            }
+        }
+
+        async function convertPDFToImages() {
+            if (!pdfFile) return;
+
+            document.getElementById('pdfLoader').style.display = 'block';
+            showProgress('pdfProgress', 0);
+            convertedImages = [];
+            document.getElementById('pdfPreview').innerHTML = '';
+
+            try {
+                const arrayBuffer = await pdfFile.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+                
+                const scale = parseFloat(document.getElementById('pdfScale').value);
+                const format = document.getElementById('outputFormat').value;
+                const pageRangeText = document.getElementById('pageRange').value.trim();
+                
+                let pagesToConvert = [];
+                if (pageRangeText) {
+                    const ranges = pageRangeText.split(',');
+                    ranges.forEach(range => {
+                        if (range.includes('-')) {
+                            const [start, end] = range.split('-').map(n => convertFromBengaliNumber(n.trim()));
+                            for (let i = start; i <= end && i <= pdf.numPages; i++) {
+                                pagesToConvert.push(i);
+                            }
+                        } else {
+                            const pageNum = convertFromBengaliNumber(range.trim());
+                            if (pageNum <= pdf.numPages) {
+                                pagesToConvert.push(pageNum);
+                            }
+                        }
+                    });
+                } else {
+                    pagesToConvert = Array.from({ length: pdf.numPages }, (_, i) => i + 1);
+                }
+
+                for (let i = 0; i < pagesToConvert.length; i++) {
+                    const pageNum = pagesToConvert[i];
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale });
+
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+
+                    await page.render({
+                        canvasContext: context,
+                        viewport: viewport
+                    }).promise;
+
+                    const imageData = canvas.toDataURL(`image/${format}`);
+                    convertedImages.push({
+                        data: imageData,
+                        pageNum: pageNum,
+                        format: format
+                    });
+
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    const bengaliPageNum = convertToBengaliNumber(pageNum);
+                    div.innerHTML = `
+                        <img src="${imageData}" class="preview-image" alt="Page ${pageNum}">
+                        <div class="preview-info">পেজ ${bengaliPageNum}</div>
+                        <button class="button" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9em;" 
+                                onclick="downloadImage(${i})">ডাউনলোড</button>
+                    `;
+                    document.getElementById('pdfPreview').appendChild(div);
+
+                    const bengaliProgress = convertToBengaliNumber(Math.round(((i + 1) / pagesToConvert.length) * 100));
+                    showProgress('pdfProgress', ((i + 1) / pagesToConvert.length) * 100, bengaliProgress);
+                }
+
+                document.getElementById('pdfLoader').style.display = 'none';
+                hideProgress('pdfProgress');
+                const bengaliPages = convertToBengaliNumber(pagesToConvert.length);
+                showMessage('pdfMessage', `সফলভাবে ${bengaliPages}টি পেজ রূপান্তরিত হয়েছে! ✅`, 'success');
+                document.getElementById('downloadAllBtn').style.display = 'inline-block';
+                document.getElementById('downloadAllBtn').disabled = false;
+
+            } catch (error) {
+                document.getElementById('pdfLoader').style.display = 'none';
+                hideProgress('pdfProgress');
+                showMessage('pdfMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        function downloadImage(index) {
+            const img = convertedImages[index];
+            const link = document.createElement('a');
+            link.download = `page_${img.pageNum}.${img.format}`;
+            link.href = img.data;
+            link.click();
+        }
+
+        async function downloadAllImages() {
+            for (let i = 0; i < convertedImages.length; i++) {
+                setTimeout(() => downloadImage(i), i * 100);
+            }
+            showMessage('pdfMessage', 'সব ইমেজ ডাউনলোড হচ্ছে...', 'info');
+        }
+
+        // PDF Editor functionality
+        const editorPdfInput = document.getElementById('editorPdfInput');
+        editorPdfInput.addEventListener('change', handleEditorPDFSelect);
+
+        function handleEditorPDFSelect(e) {
+            const file = e.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                editorPdfFile = file;
+                showMessage('editorMessage', `পিডিএফ লোড হয়েছে: ${file.name} - নিচ থেকে একটি অপশন বেছে নিন`, 'info');
+            }
+        }
+
+        async function mergePDFs() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.multiple = true;
+            input.accept = '.pdf';
+            
+            input.onchange = async (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length < 2) {
+                    showMessage('editorMessage', 'অন্তত ২টি পিডিএফ ফাইল সিলেক্ট করুন', 'error');
+                    return;
+                }
+
+                try {
+                    const { PDFDocument } = PDFLib;
+                    const mergedPdf = await PDFDocument.create();
+
+                    for (const file of files) {
+                        const arrayBuffer = await file.arrayBuffer();
+                        const pdf = await PDFDocument.load(arrayBuffer);
+                        const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                        copiedPages.forEach((page) => mergedPdf.addPage(page));
+                    }
+
+                    const mergedPdfBytes = await mergedPdf.save();
+                    downloadPDF(mergedPdfBytes, 'merged.pdf');
+                    showMessage('editorMessage', 'পিডিএফ সফলভাবে মার্জ হয়েছে! ✅', 'success');
+                } catch (error) {
+                    showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+                }
+            };
+            
+            input.click();
+        }
+
+        async function splitPDF() {
+            if (!editorPdfFile) {
+                showMessage('editorMessage', 'প্রথমে একটি পিডিএফ সিলেক্ট করুন', 'error');
+                return;
+            }
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await editorPdfFile.arrayBuffer();
+                const pdf = await PDFDocument.load(arrayBuffer);
+                const numPages = pdf.getPageCount();
+
+                for (let i = 0; i < numPages; i++) {
+                    const singlePagePdf = await PDFDocument.create();
+                    const [copiedPage] = await singlePagePdf.copyPages(pdf, [i]);
+                    singlePagePdf.addPage(copiedPage);
+                    
+                    const pdfBytes = await singlePagePdf.save();
+                    setTimeout(() => downloadPDF(pdfBytes, `page_${i + 1}.pdf`), i * 100);
+                }
+
+                const bengaliPages = convertToBengaliNumber(numPages);
+                showMessage('editorMessage', `${bengaliPages}টি ফাইলে ভাগ হয়েছে! ডাউনলোড চেক করুন। ✅`, 'success');
+            } catch (error) {
+                showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        async function rotatePDF() {
+            if (!editorPdfFile) {
+                showMessage('editorMessage', 'প্রথমে একটি পিডিএফ সিলেক্ট করুন', 'error');
+                return;
+            }
+
+            const degrees = prompt('রোটেশন ডিগ্রি লিখুন (৯০, ১৮০, বা ২৭০):', '৯০');
+            if (!degrees) return;
+            
+            const degreesNum = convertFromBengaliNumber(degrees);
+            if (![90, 180, 270].includes(degreesNum)) {
+                showMessage('editorMessage', 'ভুল ভ্যালু', 'error');
+                return;
+            }
+
+            const pages = prompt('কোন পেজ রোটেট করবেন? (যেমন: "১-৩" বা "সব"):', 'সব');
+            if (!pages) return;
+
+            try {
+                const { PDFDocument, degrees: degreesEnum } = PDFLib;
+                const arrayBuffer = await editorPdfFile.arrayBuffer();
+                const pdf = await PDFDocument.load(arrayBuffer);
+                
+                const rotation = degreesNum;
+                let pagesToRotate = [];
+
+                if (pages.toLowerCase() === 'সব' || pages.toLowerCase() === 'all') {
+                    pagesToRotate = Array.from({ length: pdf.getPageCount() }, (_, i) => i);
+                } else if (pages.includes('-')) {
+                    const [start, end] = pages.split('-').map(n => convertFromBengaliNumber(n.trim()) - 1);
+                    for (let i = start; i <= end && i < pdf.getPageCount(); i++) {
+                        pagesToRotate.push(i);
+                    }
+                } else {
+                    pagesToRotate = [convertFromBengaliNumber(pages) - 1];
+                }
+
+                const pdfPages = pdf.getPages();
+                pagesToRotate.forEach(pageIndex => {
+                    if (pageIndex >= 0 && pageIndex < pdfPages.length) {
+                        pdfPages[pageIndex].setRotation(degreesEnum(rotation));
+                    }
+                });
+
+                const pdfBytes = await pdf.save();
+                downloadPDF(pdfBytes, 'rotated.pdf');
+                showMessage('editorMessage', 'পিডিএফ সফলভাবে রোটেট হয়েছে! ✅', 'success');
+            } catch (error) {
+                showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        async function extractPages() {
+            if (!editorPdfFile) {
+                showMessage('editorMessage', 'প্রথমে একটি পিডিএফ সিলেক্ট করুন', 'error');
+                return;
+            }
+
+            const pages = prompt('কোন পেজগুলো বের করবেন? (যেমন: "১,৩,৫-৭"):', '');
+            if (!pages) return;
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await editorPdfFile.arrayBuffer();
+                const pdf = await PDFDocument.load(arrayBuffer);
+                const newPdf = await PDFDocument.create();
+
+                let pagesToExtract = [];
+                pages.split(',').forEach(range => {
+                    if (range.includes('-')) {
+                        const [start, end] = range.split('-').map(n => convertFromBengaliNumber(n.trim()) - 1);
+                        for (let i = start; i <= end && i < pdf.getPageCount(); i++) {
+                            pagesToExtract.push(i);
+                        }
+                    } else {
+                        pagesToExtract.push(convertFromBengaliNumber(range.trim()) - 1);
+                    }
+                });
+
+                const copiedPages = await newPdf.copyPages(pdf, pagesToExtract);
+                copiedPages.forEach(page => newPdf.addPage(page));
+
+                const pdfBytes = await newPdf.save();
+                downloadPDF(pdfBytes, 'extracted.pdf');
+                const bengaliPages = convertToBengaliNumber(pagesToExtract.length);
+                showMessage('editorMessage', `${bengaliPages}টি পেজ বের করা হয়েছে! ✅`, 'success');
+            } catch (error) {
+                showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        async function deletePages() {
+            if (!editorPdfFile) {
+                showMessage('editorMessage', 'প্রথমে একটি পিডিএফ সিলেক্ট করুন', 'error');
+                return;
+            }
+
+            const pages = prompt('কোন পেজগুলো মুছবেন? (যেমন: "২,৪,৬-৮"):', '');
+            if (!pages) return;
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await editorPdfFile.arrayBuffer();
+                const pdf = await PDFDocument.load(arrayBuffer);
+                const newPdf = await PDFDocument.create();
+
+                let pagesToDelete = new Set();
+                pages.split(',').forEach(range => {
+                    if (range.includes('-')) {
+                        const [start, end] = range.split('-').map(n => convertFromBengaliNumber(n.trim()) - 1);
+                        for (let i = start; i <= end && i < pdf.getPageCount(); i++) {
+                            pagesToDelete.add(i);
+                        }
+                    } else {
+                        pagesToDelete.add(convertFromBengaliNumber(range.trim()) - 1);
+                    }
+                });
+
+                const pagesToKeep = Array.from({ length: pdf.getPageCount() }, (_, i) => i)
+                    .filter(i => !pagesToDelete.has(i));
+
+                const copiedPages = await newPdf.copyPages(pdf, pagesToKeep);
+                copiedPages.forEach(page => newPdf.addPage(page));
+
+                const pdfBytes = await newPdf.save();
+                downloadPDF(pdfBytes, 'deleted_pages.pdf');
+                const bengaliPages = convertToBengaliNumber(pagesToDelete.size);
+                showMessage('editorMessage', `${bengaliPages}টি পেজ মুছে ফেলা হয়েছে! ✅`, 'success');
+            } catch (error) {
+                showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        async function compressPDF() {
+            if (!editorPdfFile) {
+                showMessage('editorMessage', 'প্রথমে একটি পিডিএফ সিলেক্ট করুন', 'error');
+                return;
+            }
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await editorPdfFile.arrayBuffer();
+                const pdf = await PDFDocument.load(arrayBuffer);
+                
+                const pdfBytes = await pdf.save({
+                    useObjectStreams: false
+                });
+
+                const originalSize = editorPdfFile.size;
+                const compressedSize = pdfBytes.length;
+                const reduction = ((1 - compressedSize / originalSize) * 100).toFixed(1);
+
+                downloadPDF(pdfBytes, 'compressed.pdf');
+                
+                const bengaliOriginal = convertToBengaliNumber((originalSize / 1024).toFixed(2));
+                const bengaliCompressed = convertToBengaliNumber((compressedSize / 1024).toFixed(2));
+                const bengaliReduction = convertToBengaliNumber(reduction);
+                
+                showMessage('editorMessage', 
+                    `পিডিএফ কম্প্রেস হয়েছে! আগে: ${bengaliOriginal} KB, ` +
+                    `পরে: ${bengaliCompressed} KB (${bengaliReduction}% কম) ✅`, 
+                    'success');
+            } catch (error) {
+                showMessage('editorMessage', 'ত্রুটি: ' + error.message, 'error');
+            }
+        }
+
+        // Helper functions
+        function downloadPDF(pdfBytes, filename) {
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showMessage(elementId, message, type) {
+            const msgElement = document.getElementById(elementId);
+            msgElement.textContent = message;
+            msgElement.className = `message ${type}`;
+            msgElement.style.display = 'block';
+        }
+
+        function hideMessage(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        function showProgress(elementId, percent, bengaliPercent) {
+            const progressBar = document.getElementById(elementId);
+            const progressFill = progressBar.querySelector('.progress-fill');
+            progressBar.style.display = 'block';
+            progressFill.style.width = percent + '%';
+            progressFill.textContent = (bengaliPercent || convertToBengaliNumber(Math.round(percent))) + '%';
+        }
+
+        function hideProgress(elementId) {
+            setTimeout(() => {
+                document.getElementById(elementId).style.display = 'none';
+            }, 1000);
+        }
+
+        // Bengali number conversion
+        function convertToBengaliNumber(num) {
+            const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, digit => bengaliDigits[digit]);
+        }
+
+        function convertFromBengaliNumber(bengaliNum) {
+            const bengaliDigits = {'০': 0, '১': 1, '২': 2, '৩': 3, '৪': 4, '৫': 5, '৬': 6, '৭': 7, '৮': 8, '৯': 9};
+            let englishNum = String(bengaliNum).replace(/[০-৯]/g, digit => bengaliDigits[digit]);
+            return parseInt(englishNum) || parseInt(bengaliNum);
+        }
+    </script>
+</body>
+</html>
